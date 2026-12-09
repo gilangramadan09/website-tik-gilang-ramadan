@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Website implementasi media pembelajaran PAI Kelas III Bab V Sejarah Islam oleh Kelompok 1 — Literasi TIK dan Media Pembelajaran, IPAI UPI. Implementasi di SD 195 Isola, 12 November 2026." />
+    <link rel="icon" href="data:," />
+    <title>Website TIK — Kelompok 1 · Media Pembelajaran Sejarah Islam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --red: #b92c3c;
+        --red-bright: #cf4253;
+        --red-dark: #7e222e;
+        --red-deep: #8c2733;
+        --red-soft: #fdf3f3;
+        --red-soft-2: #f7dede;
+        --rose-tint: #fbf1f0;
+        --ink: #33272a;
+        --ink-soft: #7d6d70;
+        --line: #f3e2e1;
+        --card: #ffffff;
+        --page: #fefcfb;
+        --radius: 24px;
+        --radius-lg: 32px;
+        --shadow: 0 18px 45px -18px rgba(126, 34, 46, 0.22);
+        --shadow-sm: 0 10px 30px -14px rgba(126, 34, 46, 0.16);
+        --shadow-xs: 0 4px 16px -6px rgba(126, 34, 46, 0.12);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: var(--page);
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      ::selection { background: #f6cfd3; color: var(--red-dark); }
+      img { max-width: 100%; display: block; }
+      a { color: var(--red); }
+      button, [role="button"], summary { min-height: 2.25rem; }
+      a:focus-visible, button:focus-visible { outline: 2px solid var(--red-bright); outline-offset: 3px; border-radius: 6px; }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+      /* ---------- Navigasi ---------- */
+      .nav {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(254, 252, 251, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 6px 24px -14px rgba(126, 34, 46, 0.25);
+      }
+      .nav-inner { display: flex; align-items: center; gap: 16px; min-height: 68px; position: relative; }
+      .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); margin-right: auto; }
+      .brand-mark {
+        width: 42px; height: 42px; border-radius: 50%; flex: none;
+        background: var(--red); color: #fff;
+        display: grid; place-items: center;
+        font-weight: 800; font-size: 15px; letter-spacing: 0.02em;
+        overflow: hidden;
+        box-shadow: 0 6px 16px -6px rgba(185, 44, 60, 0.55);
+      }
+      .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
+      .brand-text { line-height: 1.25; }
+      .brand-text strong { display: block; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+      .brand-text span { display: block; font-size: 11.5px; color: var(--ink-soft); font-weight: 500; }
+      .nav-links { display: flex; gap: 2px; align-items: center; }
+      .nav-links a {
+        text-decoration: none; color: var(--ink); font-weight: 600; font-size: 13.5px;
+        padding: 9px 14px; border-radius: 999px; display: inline-flex; align-items: center; min-height: 40px;
+        transition: background 0.25s ease, color 0.25s ease;
+      }
+      .nav-links a:hover { background: var(--rose-tint); color: var(--red-dark); }
+      .nav-toggle {
+        display: none; border: none; background: var(--rose-tint); border-radius: 50%;
+        width: 44px; height: 44px; cursor: pointer; padding: 0;
+        align-items: center; justify-content: center;
+      }
+      .nav-toggle svg { width: 22px; height: 22px; stroke: var(--red-dark); }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background:
+          radial-gradient(560px 340px at 88% -60px, rgba(255, 190, 198, 0.35), rgba(255, 190, 198, 0) 70%),
+          radial-gradient(480px 300px at -80px 110%, rgba(126, 34, 46, 0.55), rgba(126, 34, 46, 0) 70%),
+          linear-gradient(150deg, #8c2733 0%, var(--red) 62%, var(--red-bright) 115%);
+        color: #fff; position: relative; overflow: hidden;
+        border-radius: 0 0 44px 44px;
+      }
+      .hero::before {
+        content: ""; position: absolute; right: -90px; top: -110px;
+        width: 340px; height: 340px; border-radius: 50%;
+        background: rgba(255, 255, 255, 0.07);
+      }
+      .hero::after {
+        content: ""; position: absolute; right: 130px; bottom: -170px;
+        width: 300px; height: 300px; border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .hero-inner { padding: 76px 0 68px; position: relative; z-index: 1; max-width: 780px; }
+      .hero .course {
+        display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+        background: rgba(255,255,255,0.13);
+        padding: 7px 16px; border-radius: 999px;
+        backdrop-filter: blur(4px);
+      }
+      .hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.18; font-weight: 800; letter-spacing: -0.015em; margin: 22px 0 16px; }
+      .hero h1 .accent { color: #ffd9de; }
+      .hero p.lead { font-size: clamp(15px, 2vw, 17.5px); line-height: 1.75; color: #ffe9eb; margin: 0 0 28px; max-width: 600px; font-weight: 500; }
+      .hero-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+      .hero-facts span {
+        background: rgba(255,255,255,0.11);
+        padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+        display: inline-flex; align-items: center; gap: 8px; min-height: 36px;
+        backdrop-filter: blur(4px);
+      }
+      .hero-facts svg { width: 15px; height: 15px; stroke: #ffd9de; flex: none; }
+      .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+        font-weight: 700; font-size: 14.5px; padding: 13px 26px; border-radius: 999px; min-height: 48px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      }
+      .btn svg { width: 17px; height: 17px; flex: none; }
+      .btn-white { background: #fff; color: var(--red-dark); box-shadow: 0 12px 26px -12px rgba(60, 5, 12, 0.45); }
+      .btn-white:hover { transform: translateY(-2px); }
+      .btn-white svg { stroke: var(--red); }
+      .btn-outline { border: 1.5px solid rgba(255,255,255,0.55); color: #fff; }
+      .btn-outline:hover { background: rgba(255,255,255,0.1); }
+      .btn-outline svg { stroke: #fff; }
+      .btn-red { background: linear-gradient(140deg, var(--red-bright), var(--red)); color: #fff; box-shadow: 0 12px 26px -12px rgba(185, 44, 60, 0.6); }
+      .btn-red:hover { transform: translateY(-2px); }
+      .btn-red svg { stroke: #fff; }
+
+      /* ---------- Section ---------- */
+      section { padding: 84px 0; }
+      section[id], .hero[id] { scroll-margin-top: 76px; }
+      section.alt { background: linear-gradient(180deg, var(--red-soft) 0%, #fdf7f4 100%); }
+      .sec-head { max-width: 660px; margin-bottom: 40px; }
+      .sec-head h2 { font-size: clamp(25px, 3.4vw, 33px); font-weight: 800; letter-spacing: -0.015em; margin: 0 0 12px; line-height: 1.25; display: flex; align-items: center; gap: 14px; }
+      .sec-head h2::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%; background: linear-gradient(140deg, var(--red-bright), var(--red-dark)); box-shadow: 0 0 0 5px var(--rose-tint); }
+      section.alt .sec-head h2::before { box-shadow: 0 0 0 5px #f9e8e4; }
+      .sec-head p { color: var(--ink-soft); margin: 0; font-size: 15.5px; line-height: 1.75; padding-left: 25px; }
+
+      /* ---------- Profil ---------- */
+      .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+      .member {
+        background: var(--card); border-radius: var(--radius-lg);
+        padding: 36px 28px 30px; box-shadow: var(--shadow-sm); text-align: center;
+        transition: box-shadow 0.3s ease, transform 0.3s ease;
+      }
+      .member:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+      .avatar {
+        width: 96px; height: 96px; margin: 0 auto 12px; border-radius: 50%;
+        background: var(--rose-tint); border: 2px dashed #efc3c7; color: var(--red);
+        display: grid; place-items: center; font-weight: 800; font-size: 26px;
+      }
+      .avatar-note { font-size: 11px; color: var(--ink-soft); margin: 0 0 12px; font-weight: 500; }
+      .member h3 { margin: 0 0 4px; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+      .member .nim { font-size: 13px; color: var(--ink-soft); font-weight: 500; margin: 0 0 18px; }
+      .member .role {
+        background: var(--rose-tint); border-radius: 18px; padding: 14px 16px;
+        font-size: 13.5px; line-height: 1.65; text-align: left;
+      }
+      .member .role strong { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+      .badge-soon {
+        display: inline-block; font-size: 11px; font-weight: 700; color: var(--red-deep);
+        background: #fdf0f0; border-radius: 999px; padding: 2px 10px; vertical-align: 2px;
+      }
+      .avatar.photo { padding: 0; border: none; background: none; overflow: hidden; box-shadow: 0 0 0 5px #fff, 0 0 0 6.5px var(--red-soft-2), var(--shadow-xs); }
+      .avatar.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+
+      /* ---------- Profil individu ---------- */
+      .profile-solo {
+        display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0;
+        background: var(--card); border-radius: var(--radius-lg);
+        overflow: hidden; box-shadow: var(--shadow); margin-bottom: 64px;
+      }
+      .profile-photo { min-height: 320px; }
+      .profile-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+      .profile-info { padding: 38px 40px; display: flex; flex-direction: column; }
+      .profile-info h3 { margin: 0 0 2px; font-size: 27px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; }
+      .profile-info .profile-sub { margin: 0 0 20px; color: var(--red); font-weight: 600; font-size: 14px; }
+      .profile-rows { display: grid; gap: 0; margin-bottom: 20px; }
+      .profile-row { display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+      .profile-row:last-child { border-bottom: none; }
+      .profile-row svg { width: 20px; height: 20px; stroke: var(--red-bright); flex: none; margin-top: 3px; }
+      .profile-row strong { display: block; font-size: 11.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+      .profile-row span.val { font-size: 15.5px; font-weight: 700; }
+      .profile-info .role {
+        background: var(--rose-tint); border-radius: 18px; padding: 16px 18px;
+        font-size: 14px; line-height: 1.65; margin-top: auto;
+      }
+      .profile-info .role strong { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+
+      /* ---------- ADDIE ---------- */
+      .addie { display: grid; gap: 18px; position: relative; }
+      .addie::before {
+        content: ""; position: absolute; left: 59px; top: 30px; bottom: 30px; width: 2px;
+        background: linear-gradient(180deg, var(--red-soft-2), #f3d9d5 55%, rgba(243, 217, 213, 0));
+        border-radius: 2px;
+      }
+      .step {
+        display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 24px;
+        background: rgba(255, 255, 255, 0.82); border-radius: var(--radius-lg);
+        padding: 30px 32px; box-shadow: var(--shadow-xs);
+        position: relative;
+      }
+      .step-letter {
+        width: 56px; height: 56px; border-radius: 50%; color: #fff;
+        background: linear-gradient(145deg, var(--red-bright), var(--red-dark));
+        display: grid; place-items: center; font-size: 23px; font-weight: 800;
+        box-shadow: 0 10px 20px -8px rgba(185, 44, 60, 0.55), 0 0 0 6px #fdf3f1;
+        position: relative; z-index: 1;
+      }
+      .step:nth-child(even) .step-letter { background: linear-gradient(145deg, #c65a4a, #96503f); box-shadow: 0 10px 20px -8px rgba(150, 80, 63, 0.5), 0 0 0 6px #fdf3f1; }
+      .step h3 { margin: 4px 0 8px; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+      .step h3 span { color: var(--red); }
+      .step p { margin: 0 0 8px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.75; }
+      .step p:last-child { margin-bottom: 0; }
+      .step ul { margin: 6px 0 0; padding-left: 18px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.75; }
+      .step ul li { margin-bottom: 5px; }
+      .step ul li::marker { color: #dfa09f; }
+      .pending {
+        display: flex; gap: 10px; align-items: flex-start;
+        background: #fdf8ef; border: 1px dashed #ecd3a8; color: #8a6420;
+        border-radius: 16px; padding: 13px 16px; font-size: 13.5px; font-weight: 500; line-height: 1.65; margin-top: 12px;
+      }
+      .pending svg { width: 18px; height: 18px; stroke: #c99a3f; flex: none; margin-top: 2px; }
+
+      /* ---------- Lokasi ---------- */
+      .loc-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 26px; align-items: stretch; }
+      .loc-photo { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); min-height: 280px; }
+      .loc-photo img { width: 100%; height: 100%; object-fit: cover; }
+      .loc-card {
+        background: var(--card); border-radius: var(--radius-lg);
+        padding: 30px; box-shadow: var(--shadow-sm);
+        display: flex; flex-direction: column; gap: 4px;
+      }
+      .loc-row { display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+      .loc-row:last-of-type { border-bottom: none; }
+      .loc-row svg { width: 21px; height: 21px; stroke: var(--red-bright); flex: none; margin-top: 3px; }
+      .loc-row strong { display: block; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+      .loc-row span.val { font-size: 16.5px; font-weight: 700; line-height: 1.5; }
+      .guru-photo {
+        width: 58px; height: 58px; border-radius: 50%; flex: none;
+        object-fit: cover; object-position: 50% 50%;
+        box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px var(--red-soft-2); margin-top: 2px;
+      }
+      .loc-card .btn { margin-top: auto; justify-content: center; }
+
+      /* ---------- Video ---------- */
+      .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .video-card { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: box-shadow 0.3s ease, transform 0.3s ease; }
+      .video-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+      .video-frame { aspect-ratio: 4 / 3; background: #241114; }
+      .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+      .video-meta { padding: 15px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      .video-meta strong { font-size: 14px; font-weight: 700; }
+      .video-meta span { font-size: 12px; color: var(--ink-soft); font-weight: 500; white-space: nowrap; }
+      .section-cta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+      /* ---------- Dokumentasi ---------- */
+      .gallery { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 26px; align-items: stretch; }
+      figure.shot { margin: 0; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); position: relative; }
+      figure.shot img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+      figure.shot figcaption {
+        position: absolute; left: 0; right: 0; bottom: 0; color: #fff; font-size: 13px; font-weight: 500; line-height: 1.6;
+        padding: 40px 20px 16px; background: linear-gradient(transparent, rgba(52, 8, 14, 0.75));
+      }
+      .gallery-note {
+        background: var(--card); border-radius: var(--radius-lg);
+        padding: 30px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px; justify-content: center;
+      }
+      .gallery-note h3 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+      .gallery-note p { margin: 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.75; }
+
+      /* ---------- Lampiran ---------- */
+      .attach-list { display: grid; gap: 16px; }
+      .attach {
+        display: flex; gap: 18px; align-items: center;
+        background: var(--card); border-radius: 22px;
+        padding: 20px 24px; box-shadow: var(--shadow-xs);
+        transition: box-shadow 0.3s ease;
+      }
+      .attach:hover { box-shadow: var(--shadow-sm); }
+      .attach-icon {
+        width: 54px; height: 54px; border-radius: 50%; background: var(--rose-tint); flex: none;
+        display: grid; place-items: center;
+      }
+      .attach-icon svg { width: 24px; height: 24px; stroke: var(--red-bright); }
+      .attach-body { flex: 1; min-width: 0; }
+      .attach-body strong { display: block; font-size: 15px; font-weight: 700; }
+      .attach-body span { font-size: 13px; color: var(--ink-soft); overflow-wrap: anywhere; }
+      .attach .tag {
+        font-size: 11.5px; font-weight: 600; color: var(--red-deep); background: var(--rose-tint);
+        padding: 6px 13px; border-radius: 999px; white-space: nowrap;
+      }
+      .attach a.open-link { font-weight: 700; font-size: 13.5px; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 40px; padding: 6px 4px; }
+      .attach a.open-link:hover { text-decoration: underline; }
+
+      /* ---------- Games banner ---------- */
+      .games-banner {
+        margin-top: 24px; border-radius: 26px; padding: 28px 30px;
+        background:
+          radial-gradient(300px 200px at 95% -40px, rgba(255, 190, 198, 0.4), rgba(255, 190, 198, 0) 70%),
+          linear-gradient(130deg, var(--red-dark), var(--red-bright));
+        color: #fff; display: flex; gap: 20px; align-items: center; flex-wrap: wrap;
+        box-shadow: var(--shadow-sm);
+      }
+      .games-banner .gb-text { flex: 1; min-width: 240px; }
+      .games-banner h3 { margin: 0 0 6px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+      .games-banner p { margin: 0; color: #ffe4e6; font-size: 14px; line-height: 1.7; }
+
+      /* ---------- Footer ---------- */
+      footer { background: linear-gradient(160deg, #93313d, var(--red-dark)); color: #f6d3d6; padding: 48px 0 calc(48px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); border-radius: 44px 44px 0 0; margin-top: 20px; }
+      footer .f-title { color: #fff; font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+      footer p { margin: 0; font-size: 13.5px; line-height: 1.75; max-width: 640px; }
+
+      /* ---------- Lightbox ---------- */
+      .lightbox {
+        position: fixed; inset: 0; z-index: 100; background: rgba(28, 6, 10, 0.93);
+        display: none; align-items: center; justify-content: center; padding: 18px;
+      }
+      .lightbox.open { display: flex; }
+      .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 16px; }
+      .lightbox button {
+        position: absolute; top: 14px; right: 14px; width: 46px; height: 46px; border-radius: 50%;
+        border: none; background: rgba(255,255,255,0.14); color: #fff; font-size: 22px; cursor: pointer;
+      }
+
+      @media (max-width: 860px) {
+        .team, .video-grid { grid-template-columns: 1fr 1fr; }
+        .loc-grid, .gallery { grid-template-columns: 1fr; }
+        .profile-solo { grid-template-columns: 1fr; }
+        .profile-photo { min-height: 0; aspect-ratio: 16 / 10; }
+        .profile-info { padding: 28px 24px; }
+        .nav-toggle { display: inline-flex; }
+        .nav-links {
+          display: none; position: absolute; top: calc(100% + 8px); left: 12px; right: 12px;
+          background: #fff; border-radius: 20px; flex-direction: column;
+          align-items: stretch; padding: 12px; gap: 2px; box-shadow: var(--shadow);
+        }
+        .nav-links.open { display: flex; }
+        .nav-links a { padding: 12px 14px; }
+        .brand-text span { display: none; }
+      }
+      @media (max-width: 560px) {
+        .team, .video-grid { grid-template-columns: 1fr; }
+        section { padding: 60px 0; }
+        .hero { border-radius: 0 0 32px 32px; }
+        footer { border-radius: 32px 32px 0 0; }
+        .hero-inner { padding: 52px 0 50px; }
+        .sec-head p { padding-left: 0; }
+        .sec-head h2::before { display: none; }
+        .step { grid-template-columns: 46px minmax(0, 1fr); gap: 16px; padding: 22px 20px; }
+        .addie::before { left: 42px; }
+        .step-letter { width: 46px; height: 46px; font-size: 19px; }
+        .games-banner { flex-direction: column; align-items: stretch; padding: 24px; }
+        .games-banner .gb-text { min-width: 0; }
+        .games-banner .btn { justify-content: center; }
+        .attach { flex-wrap: wrap; row-gap: 10px; padding: 18px 20px; }
+        .attach-body { flex: 1 1 180px; }
+        .attach .tag, .attach a.open-link { margin-left: auto; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn, .member, .video-card, .attach { transition: none; }
+        .btn:hover, .member:hover, .video-card:hover { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#beranda">
+          <span class="brand-mark"><img src="assets/foto-gilang-wajah.svg" alt="" /></span>
+          <span class="brand-text">
+            <strong>Gilang Ramadan Kelompok 1 - Website TIK</strong>
+            <span>Literasi TIK dan Media Pembelajaran — IPAI UPI</span>
+          </span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <nav class="nav-links" id="navLinks" aria-label="Navigasi halaman">
+          <a href="#profil">Profil</a>
+          <a href="#addie">ADDIE</a>
+          <a href="#lokasi">Lokasi Implementasi</a>
+          <a href="#video">Video</a>
+          <a href="#dokumentasi">Dokumentasi</a>
+          <a href="#lampiran">Lampiran</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <div class="hero" id="beranda">
+      <div class="wrap hero-inner">
+        <span class="course">Literasi TIK dan Media Pembelajaran · Kelompok 1</span>
+        <h1>Petualangan Sejarah Islam: <span class="accent">Belajar Bab V Sambil Bermain</span></h1>
+        <p class="lead">Media pembelajaran berbasis gamifikasi dan video untuk materi PAI Kelas III Bab V “Aku Suka Belajar Sejarah Islam”, diimplementasikan di kelas 3 SD 195 Isola.</p>
+        <div class="hero-facts">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>SD 195 Isola · Kelas 3</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Kamis, 12 November 2026</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Guru pamong: Bapak Faqih, S.Pd.</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-white" href="https://flamingo-slhshb.my.canva.site/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.3 5H6.7a5 5 0 0 0-4.9 6l.7 3.5A3 3 0 0 0 5.4 17c.9 0 1.7-.4 2.3-1L9 14.5h6L16.3 16c.6.6 1.4 1 2.3 1a3 3 0 0 0 2.9-2.5l.7-3.5a5 5 0 0 0-4.9-6Z"/></svg>
+            Mainkan Quiz Gamifikasi
+          </a>
+          <a class="btn btn-outline" href="#video">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>
+            Tonton Video Implementasi
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PROFIL ================= -->
+    <section id="profil">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Profil Gilang Ramadan</h2>
+          <p>Website ini merupakan tugas individu mata kuliah Literasi TIK dan Media Pembelajaran, yang mempresentasikan media pembelajaran hasil pengembangan Kelompok 1 beserta implementasinya di kelas.</p>
+        </div>
+        <article class="profile-solo">
+          <div class="profile-photo">
+            <img src="assets/foto-gilang.svg" alt="Gilang Ramadan mengenakan kemeja kotak-kotak biru dan ransel hitam, berfoto di depan kawah gunung" />
+          </div>
+          <div class="profile-info">
+            <h3>Gilang Ramadan</h3>
+            <p class="profile-sub">Mahasiswa Ilmu Pendidikan Agama Islam — Universitas Pendidikan Indonesia</p>
+            <div class="profile-rows">
+              <div class="profile-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16.5c.6-1.4 1.6-2 2.7-2s2.1.6 2.7 2M14 9.5h4M14 13h4"/></svg>
+                <div><strong>Nomor Induk Mahasiswa</strong><span class="val">2401133</span></div>
+              </div>
+              <div class="profile-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+                <div><strong>Mata Kuliah</strong><span class="val">Literasi TIK dan Media Pembelajaran</span></div>
+              </div>
+              <div class="profile-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.3 2.5-5.2 5.5-5.2s5.5 1.9 5.5 5.2"/><path d="M15.5 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.1c1.7.8 2.7 2.4 2.7 4.9"/></svg>
+                <div><strong>Kelompok</strong><span class="val">Kelompok 1</span></div>
+              </div>
+            </div>
+            <div class="role">
+              <strong>Media yang dibawakan</strong>
+              Quiz berbasis Gamifikasi — “Misi Penjelajah Jazirah Arab” (Canva)
+            </div>
+          </div>
+        </article>
+
+        <div class="sec-head">
+          <h2>Profil Kelompok 1</h2>
+          <p>Mahasiswa Program Studi Ilmu Pendidikan Agama Islam (IPAI), Universitas Pendidikan Indonesia. Setiap anggota membawakan media ajar yang berbeda dalam satu rangkaian pembelajaran.</p>
+        </div>
+        <div class="team">
+          <article class="member">
+            <div class="avatar photo"><img src="assets/foto-gilang-wajah.svg" alt="Foto Gilang Ramadan" /></div>
+            <p class="avatar-note">&nbsp;</p>
+            <h3>Gilang Ramadan</h3>
+            <p class="nim">NIM 2401133</p>
+            <div class="role">
+              <strong>Media yang dibawakan</strong>
+              Quiz berbasis Gamifikasi — “Misi Penjelajah Jazirah Arab” (Canva)
+            </div>
+          </article>
+          <article class="member">
+            <div class="avatar photo"><img src="assets/foto-shabran.svg" alt="Foto Shabran Syamil" /></div>
+            <p class="avatar-note">&nbsp;</p>
+            <h3>Shabran Syamil</h3>
+            <p class="nim">NIM <span class="badge-soon">menyusul</span></p>
+            <div class="role">
+              <strong>Media yang dibawakan</strong>
+              PPT dan Games
+            </div>
+          </article>
+          <article class="member">
+            <div class="avatar photo"><img src="assets/foto-dapa.svg" alt="Foto Dapa Maulana" /></div>
+            <p class="avatar-note">&nbsp;</p>
+            <h3>Dapa Maulana</h3>
+            <p class="nim">NIM <span class="badge-soon">menyusul</span></p>
+            <div class="role">
+              <strong>Media yang dibawakan</strong>
+              PPT dan Video Sejarah Islam
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ADDIE ================= -->
+    <section id="addie" class="alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Model Pengembangan ADDIE</h2>
+          <p>Media dikembangkan mengikuti lima tahap ADDIE: Analysis, Design, Development, Implementation, dan Evaluation.</p>
+        </div>
+        <div class="addie">
+          <article class="step">
+            <div class="step-letter">A</div>
+            <div>
+              <h3><span>Analysis</span> — Analisis Kebutuhan</h3>
+              <p>Pembelajaran ditujukan bagi siswa kelas III SD pada materi Sejarah Islam, PAI Bab V “Aku Suka Belajar Sejarah Islam”. Siswa sekolah dasar belajar paling efektif lewat media yang visual, bergerak, dan interaktif — karena itu dipilih perpaduan video, presentasi ringkas, dan permainan kuis.</p>
+              <div class="pending">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                <span>Temuan observasi kelas dan hasil wawancara dengan guru pamong masih dalam proses dilengkapi.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-letter">D</div>
+            <div>
+              <h3><span>Design</span> — Perancangan Media</h3>
+              <p>Dirancang satu alur pembelajaran utuh untuk satu pertemuan:</p>
+              <ul>
+                <li>PPT ringkas 5 slide dengan 2 slot video di sela materi.</li>
+                <li>Quiz gamifikasi “Misi Penjelajah Jazirah Arab” dengan 3 pos petualangan — Jejak Jazirah Arab, Kota Makkah, dan Zaman Jahiliyah — masing-masing berisi 6 tantangan (3 mini-games dan 3 soal), dilengkapi bintang, peti hadiah, dan Ujian Terakhir berisi 5 tantangan.</li>
+                <li>PPT pendamping “Petualangan Sejarah: Masa Kecil &amp; Remaja Nabi Muhammad SAW” berisi 10 slide dan 5 soal kuis.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-letter">D</div>
+            <div>
+              <h3><span>Development</span> — Pengembangan Produk</h3>
+              <p>Produk yang dihasilkan:</p>
+              <ul>
+                <li><strong>PPT Ringkas PAI Kelas III Bab V</strong> — pembuka; Video 1 “Negeri Arab Sebelum Islam” (±2 menit); materi keadaan Jazirah Arab dan zaman jahiliyah; Video 2 “Kisah Masa Kecil dan Remaja Nabi” (±2,5 menit); timeline perjalanan hidup Nabi Muhammad SAW; Selawat Badar dengan QS. Al-Ahzab ayat 56; dan Kuis Kilat sebagai penutup.</li>
+                <li><strong>PPT Petualangan Sejarah</strong> — keadaan Arab sebelum Islam, masa kecil Nabi, masa remaja dan gelar Al-Amin, ditutup 5 soal kuis.</li>
+                <li><strong>Quiz gamifikasi di Canva</strong> — dapat dimainkan langsung di peramban tanpa perlu masuk akun.</li>
+              </ul>
+              <div class="games-banner">
+                <div class="gb-text">
+                  <h3>Misi Penjelajah Jazirah Arab</h3>
+                  <p>Quiz gamifikasi Petualangan Sejarah Islam Kelas III Bab V — Kelahiran Nabi Muhammad SAW. Jelajahi 3 pos petualangan, kumpulkan bintang, dan selesaikan Ujian Terakhir.</p>
+                </div>
+                <a class="btn btn-white" href="https://flamingo-slhshb.my.canva.site/" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  Mulai Bermain
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-letter">I</div>
+            <div>
+              <h3><span>Implementation</span> — Pelaksanaan di Kelas</h3>
+              <p>Media diujicobakan langsung dalam pembelajaran di kelas 3 SD 195 Isola pada Kamis, 12 November 2026, dengan guru pamong Bapak Faqih, S.Pd. Rangkaian video, PPT, dan quiz gamifikasi dibawakan bergantian oleh ketiga anggota kelompok sesuai media masing-masing. Cuplikan kegiatannya dapat dilihat pada bagian Video Implementasi dan Dokumentasi.</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step-letter">E</div>
+            <div>
+              <h3><span>Evaluation</span> — Evaluasi</h3>
+              <p>Evaluasi dilakukan terhadap keterlaksanaan pembelajaran dan respons siswa selama kegiatan berlangsung.</p>
+              <div class="pending">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                <span>Catatan respons siswa, kendala selama implementasi, dan tindak lanjutnya masih dalam proses dilengkapi.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOKASI ================= -->
+    <section id="lokasi">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Lokasi Implementasi</h2>
+          <p>Kegiatan implementasi media dilaksanakan di sekolah mitra berikut.</p>
+        </div>
+        <div class="loc-grid">
+          <div class="loc-photo">
+            <img src="assets/dokumentasi-kelas.svg" alt="Suasana kelas 3 SD 195 Isola saat implementasi media pembelajaran berlangsung" />
+          </div>
+          <div class="loc-card">
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>
+              <div><strong>Sekolah</strong><span class="val">SD 195 Isola</span></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+              <div><strong>Kelas &amp; Materi</strong><span class="val">Kelas 3 — PAI Bab V “Aku Suka Belajar Sejarah Islam”</span></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+              <div><strong>Tanggal Pelaksanaan</strong><span class="val">Kamis, 12 November 2026</span></div>
+            </div>
+            <div class="loc-row">
+              <img class="guru-photo" src="assets/foto-faqih.svg" alt="Foto Bapak Faqih, S.Pd., guru pamong kelas 3 SD 195 Isola" />
+              <div><strong>Guru Pamong</strong><span class="val">Bapak Faqih, S.Pd.</span></div>
+            </div>
+            <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&amp;query=SDN+195+Isola+Bandung" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              Lihat SD 195 Isola di Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIDEO ================= -->
+    <section id="video" class="alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Video Implementasi</h2>
+          <p>Lima cuplikan video pendek dari kegiatan pembelajaran di kelas 3 SD 195 Isola pada 12 November 2026.</p>
+        </div>
+        <div class="video-grid">
+          <article class="video-card">
+            <div class="video-frame"><iframe src="https://drive.google.com/file/d/1lCoxfXlx1kqXvtGwl9BmIDKVO2q5IBqc/preview" title="Video implementasi 1" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <div class="video-meta"><strong>Cuplikan 1</strong><span>IMG_5343 · 6 detik</span></div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame"><iframe src="https://drive.google.com/file/d/1KLf7xj_vbJIPV40gbcRFLT7cOYaWCqFO/preview" title="Video implementasi 2" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <div class="video-meta"><strong>Cuplikan 2</strong><span>IMG_5344 · 6 detik</span></div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame"><iframe src="https://drive.google.com/file/d/1qIo4-7RT_lRmaMVGFAzAQugbm0gSrv2k/preview" title="Video implementasi 3" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <div class="video-meta"><strong>Cuplikan 3</strong><span>IMG_5345 · 5 detik</span></div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame"><iframe src="https://drive.google.com/file/d/1G1y7ph46H6O4VeOxo899TzGxfahU58PL/preview" title="Video implementasi 4" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <div class="video-meta"><strong>Cuplikan 4</strong><span>IMG_5347 · 2 detik</span></div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame"><iframe src="https://drive.google.com/file/d/1IUTh3gXXs4JUFIunEbB2s3KKJLKWyYA9/preview" title="Video implementasi 5" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <div class="video-meta"><strong>Cuplikan 5</strong><span>IMG_5348 · 5 detik</span></div>
+          </article>
+        </div>
+        <div class="section-cta">
+          <a class="btn btn-red" href="https://drive.google.com/drive/folders/128PK8l_Imv0nkEhs0JeIVWxrAPYE3iTc" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            Buka Folder Video di Google Drive
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DOKUMENTASI ================= -->
+    <section id="dokumentasi">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Dokumentasi Kegiatan</h2>
+          <p>Foto kegiatan selama implementasi media pembelajaran di kelas 3 SD 195 Isola.</p>
+        </div>
+        <div class="gallery">
+          <figure class="shot">
+            <img id="docPhoto" src="assets/dokumentasi-kelas.svg" alt="Anggota Kelompok 1 membawakan materi Sejarah Islam di depan kelas 3 SD 195 Isola dengan PPT ditampilkan di layar" />
+            <figcaption>Pembelajaran Sejarah Islam di kelas 3 SD 195 Isola — materi ditampilkan melalui layar proyektor.</figcaption>
+          </figure>
+          <div class="gallery-note">
+            <h3>Sedang Berlangsung di Kelas</h3>
+            <p>Pada foto ini, anggota kelompok membawakan materi PAI Bab V di depan kelas dengan jas almamater UPI, sementara tayangan media pembelajaran tampil di layar di sisi kelas dan siswa menyimak dari bangku masing-masing.</p>
+            <div class="pending">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              <span>Foto dokumentasi tambahan dari anggota kelompok lainnya menyusul dan akan ditambahkan ke galeri ini.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LAMPIRAN ================= -->
+    <section id="lampiran" class="alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Lampiran</h2>
+          <p>Berkas dan tautan pendukung yang digunakan dalam pengembangan dan implementasi media.</p>
+        </div>
+        <div class="attach-list">
+          <div class="attach">
+            <div class="attach-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <div class="attach-body">
+              <strong>PPT Ringkas PAI Kelas III Bab V — 5 Slide + Slot Video</strong>
+              <span>PPT_Ringkas_PAI_Kelas_III_Bab_V_-_5_Slide___Slot_Video.pptx</span>
+            </div>
+            <span class="tag">Tautan unduh menyusul</span>
+          </div>
+          <div class="attach">
+            <div class="attach-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <div class="attach-body">
+              <strong>PPT Petualangan Sejarah: Masa Kecil &amp; Remaja Nabi Muhammad SAW</strong>
+              <span>Petualangan-Sejarah-Masa-Kecil-and-Remaja-Nabi-Muhammad-SAW.pptx</span>
+            </div>
+            <span class="tag">Tautan unduh menyusul</span>
+          </div>
+          <div class="attach">
+            <div class="attach-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.3 5H6.7a5 5 0 0 0-4.9 6l.7 3.5A3 3 0 0 0 5.4 17c.9 0 1.7-.4 2.3-1L9 14.5h6L16.3 16c.6.6 1.4 1 2.3 1a3 3 0 0 0 2.9-2.5l.7-3.5a5 5 0 0 0-4.9-6Z"/></svg></div>
+            <div class="attach-body">
+              <strong>Quiz Gamifikasi “Misi Penjelajah Jazirah Arab”</strong>
+              <span>flamingo-slhshb.my.canva.site — media quiz berbasis gamifikasi oleh Gilang Ramadan</span>
+            </div>
+            <a class="open-link" href="https://flamingo-slhshb.my.canva.site/" target="_blank" rel="noopener">Buka media →</a>
+          </div>
+          <div class="attach">
+            <div class="attach-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+            <div class="attach-body">
+              <strong>Folder Video Hasil Implementasi 12 November</strong>
+              <span>Google Drive — 5 video dan foto dokumentasi kegiatan</span>
+            </div>
+            <a class="open-link" href="https://drive.google.com/drive/folders/128PK8l_Imv0nkEhs0JeIVWxrAPYE3iTc" target="_blank" rel="noopener">Buka folder →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <p class="f-title">Kelompok 1 — Literasi TIK dan Media Pembelajaran</p>
+        <p>Gilang Ramadan (2401133) · Shabran Syamil · Dapa Maulana — Program Studi Ilmu Pendidikan Agama Islam, Universitas Pendidikan Indonesia. Implementasi media pembelajaran PAI Kelas III Bab V di SD 195 Isola, 12 November 2026, guru pamong Bapak Faqih, S.Pd.</p>
+      </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-label="Foto dokumentasi ukuran penuh">
+      <button id="lightboxClose" aria-label="Tutup foto">×</button>
+      <img src="assets/dokumentasi-kelas.svg" alt="Foto dokumentasi implementasi di kelas 3 SD 195 Isola ukuran penuh" />
+    </div>
+
+    <script>
+      (function () {
+        var toggle = document.getElementById("navToggle");
+        var links = document.getElementById("navLinks");
+        toggle.addEventListener("click", function () {
+          var open = links.classList.toggle("open");
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        links.addEventListener("click", function (e) {
+          if (e.target.tagName === "A") {
+            links.classList.remove("open");
+            toggle.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        var photo = document.getElementById("docPhoto");
+        var lightbox = document.getElementById("lightbox");
+        var closeBtn = document.getElementById("lightboxClose");
+        photo.addEventListener("click", function () { lightbox.classList.add("open"); });
+        closeBtn.addEventListener("click", function () { lightbox.classList.remove("open"); });
+        lightbox.addEventListener("click", function (e) {
+          if (e.target === lightbox) lightbox.classList.remove("open");
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") lightbox.classList.remove("open");
+        });
+      })();
+    </script>
+  </body>
+</html>
